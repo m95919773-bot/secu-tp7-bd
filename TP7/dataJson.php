@@ -1,13 +1,12 @@
 <?php
-// dataJson.php : affiche le JSON de $persons, $lignes et $points (comme au TP6)
-
+// dataJson.php : affiche le JSON de $persons, $lignes et $points 
 // Connexion à MySQL avec PDO : host, port 3306, user root, mot de passe vide 
 $pdo = new PDO("mysql:host=localhost;dbname=db_persons;port=3306;charset=utf8mb4", "root", "");
 
 // Lire les personnes 
 $persons = $pdo->query("SELECT id, nom, prenom, points FROM person ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
 
-$lignes = count($persons);                        // 
+$lignes = count($persons);                         
 $points = 0;
 foreach ($persons as $person) {                   // boucle 
     $points = $points + $person["points"];
